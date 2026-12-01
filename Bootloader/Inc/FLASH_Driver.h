@@ -1,9 +1,8 @@
 #ifndef FLASH_DRIVER_H_
 #define FLASH_DRIVER_H_
 
-#include <stdint.h>
 #include "STM32F401CCUx.h"
-
+#include <stddef.h>
 //flash unlock keys
 #define FLASH_KEY1    0x45670123U
 #define FLASH_KEY2    0xCDEF89ABU
@@ -56,5 +55,8 @@ uint8_t FLASH_WaitForLastOperation(FLASH_RegDef_t *pFLASHx);
 uint8_t FLASH_EraseSector(FLASH_RegDef_t *pFLASHx,uint8_t sector);
 void FLASH_ClearErrorFlags(FLASH_RegDef_t *pFLASHx);
 uint8_t FLASH_ProgramWord(FLASH_RegDef_t *pFLASHx,uint32_t address,uint32_t data);
+uint8_t FLASH_ProgramHalfWord(FLASH_RegDef_t *pFLASHx,uint32_t address,uint16_t data);
+uint8_t FLASH_ProgramByte(FLASH_RegDef_t *pFLASHx,uint32_t address,uint8_t data);
+uint8_t FLASH_ReadWord(uint32_t address, uint32_t *data);
 
 #endif /* FLASH_DRIVER_H_ */

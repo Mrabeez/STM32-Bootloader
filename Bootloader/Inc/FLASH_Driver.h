@@ -58,5 +58,7 @@ uint8_t FLASH_ProgramWord(FLASH_RegDef_t *pFLASHx,uint32_t address,uint32_t data
 uint8_t FLASH_ProgramHalfWord(FLASH_RegDef_t *pFLASHx,uint32_t address,uint16_t data);
 uint8_t FLASH_ProgramByte(FLASH_RegDef_t *pFLASHx,uint32_t address,uint8_t data);
 uint8_t FLASH_ReadWord(uint32_t address, uint32_t *data);
+uint8_t FLASH_ReadBuffer(uint32_t address, uint8_t *buffer,uint32_t length);
+
 
 #endif /* FLASH_DRIVER_H_ */

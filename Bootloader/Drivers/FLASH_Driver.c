@@ -256,3 +256,24 @@ uint8_t FLASH_ReadWord(uint32_t address, uint32_t *data)
 	*data=*((__vo uint32_t*)address);
 	return FLASH_OK;
 }
+
+uint8_t FLASH_ReadBuffer(uint32_t address, uint8_t *buffer,uint32_t length)
+{
+	if (buffer == NULL)
+	{
+		return FLASH_ERROR;
+	}
+	if(address < FLASH_APP_START_ADDR || (address > (FLASH_APP_END_ADDR)))
+	{
+		return FLASH_RANGE_ERROR;
+	}
+	if (length > (FLASH_APP_END_ADDR - address + 1U))
+	{
+		return FLASH_RANGE_ERROR;
+	}
+	for (uint32_t i=0; i < length; i++)
+	{
+		buffer[i]=*((__vo uint8_t*)(address + i));
+	}
+	return FLASH_OK;
+}

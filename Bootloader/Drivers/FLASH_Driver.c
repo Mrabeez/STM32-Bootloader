@@ -276,4 +276,74 @@ uint8_t FLASH_ReadBuffer(uint32_t address, uint8_t *buffer,uint32_t length)
 		buffer[i]=*((__vo uint8_t*)(address + i));
 	}
 	return FLASH_OK;
+
+}
+
+uint8_t FLASH_Write(FLASH_RegDef_t *pFLASHx, uint32_t address, uint8_t *buffer,uint32_t length)
+{
+	uint8_t status;
+	uint32_t i = 0;
+	uint32_t data;
+	if ((pFLASHx == NULL) || (buffer == NULL) || (length == 0U))
+	{
+		return FLASH_ERROR;
+	}
+	if (address % 4U != 0U)
+	{
+	    return FLASH_ALIGN_ERROR;
+	}
+	if (address < FLASH_APP_START_ADDR || address > FLASH_APP_END_ADDR)
+	{
+		return FLASH_RANGE_ERROR;
+	}
+	if (length > (FLASH_APP_END_ADDR - address +1U))
+	{
+		return FLASH_RANGE_ERROR;
+	}
+	status = FLASH_Unlock(pFLASHx);
+	if (status != FLASH_OK)
+	{
+		return status;
+	}
+	while ((i < length) && (status == FLASH_OK))
+	{
+		if (length - i >=4)
+		{
+		data = ((uint32_t)buffer[i]) |
+			   ((uint32_t)buffer[i + 1U] << 8U) |
+			   ((uint32_t)buffer[i + 2U] << 16U) |
+			   ((uint32_t)buffer[i + 3U] << 24U);
+		status=FLASH_ProgramWord(pFLASHx,address,data);
+		if (status == FLASH_OK)
+			{
+				i =i + 4U;
+				address += 4U;
+			}
+		}
+
+		else if (length - i >= 2U)
+		{
+			data = ((uint32_t)buffer[i]) |
+					((uint32_t)buffer[i + 1U] << 8U);
+			status=FLASH_ProgramHalfWord(pFLASHx,address,data);
+
+			if (status == FLASH_OK)
+			{
+				i = i + 2U;
+				address += 2U;
+			}
+		}
+		else
+		{
+			data = ((uint32_t)buffer[i]);
+			status=FLASH_ProgramByte(pFLASHx,address,data);
+			if (status == FLASH_OK)
+			{
+				i = i + 1U;
+				address += 1U;
+			}
+		}
+	}
+	FLASH_Lock(pFLASHx);
+	return status;
 }

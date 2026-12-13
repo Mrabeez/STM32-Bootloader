@@ -350,7 +350,7 @@ uint8_t FLASH_Write(FLASH_RegDef_t *pFLASHx, uint32_t address, uint8_t *buffer,u
 uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length)
 {
 
-	const __vo uint8_t *pFlash =(const __vo uint8_t *)address;
+	const __vo uint8_t *pFlash;
 
 	if((buffer == NULL) || (length == 0U))
 	{
@@ -364,7 +364,7 @@ uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length)
 	{
 		return FLASH_RANGE_ERROR;
 	}
-
+	pFlash = (const __vo uint8_t *)address;
 	for (uint32_t j = 0U; j < length; j++)
 	{
 		if (buffer[j] != pFlash[j])

@@ -347,3 +347,30 @@ uint8_t FLASH_Write(FLASH_RegDef_t *pFLASHx, uint32_t address, uint8_t *buffer,u
 	FLASH_Lock(pFLASHx);
 	return status;
 }
+uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length)
+{
+
+	const __vo uint8_t *pFlash =(const __vo uint8_t *)address;
+
+	if((buffer == NULL) || (length == 0U))
+	{
+		return FLASH_ERROR;
+	}
+	if (address < FLASH_APP_START_ADDR || address > FLASH_APP_END_ADDR)
+	{
+		return FLASH_RANGE_ERROR;
+	}
+	if (length > (FLASH_APP_END_ADDR - address +1U))
+	{
+		return FLASH_RANGE_ERROR;
+	}
+
+	for (uint32_t j = 0U; j < length; j++)
+	{
+		if (buffer[j] != pFlash[j])
+		{
+			return FLASH_VERIFY_ERROR;
+		}
+	}
+	return FLASH_OK;
+}

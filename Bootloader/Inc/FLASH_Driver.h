@@ -37,6 +37,7 @@
 #define FLASH_BUSY           2U
 #define FLASH_ALIGN_ERROR    3U
 #define FLASH_RANGE_ERROR    4U
+#define FLASH_VERIFY_ERROR   5U
 
 #define FLASH_SR_ERR_MASK  ((1U<<F_OPERR)|(1U<<F_WRPERR)|(1U<<F_PGAERR)|(1U<<F_PGPERR)|(1U<<F_PGSERR))
 
@@ -59,6 +60,7 @@ uint8_t FLASH_ProgramHalfWord(FLASH_RegDef_t *pFLASHx,uint32_t address,uint16_t 
 uint8_t FLASH_ProgramByte(FLASH_RegDef_t *pFLASHx,uint32_t address,uint8_t data);
 uint8_t FLASH_ReadWord(uint32_t address, uint32_t *data);
 uint8_t FLASH_ReadBuffer(uint32_t address, uint8_t *buffer,uint32_t length);
+uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length);
 
 
 #endif /* FLASH_DRIVER_H_ */

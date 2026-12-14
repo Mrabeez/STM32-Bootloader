@@ -38,6 +38,7 @@
 #define FLASH_ALIGN_ERROR    3U
 #define FLASH_RANGE_ERROR    4U
 #define FLASH_VERIFY_ERROR   5U
+#define FLASH_TIMEOUT		 6U
 
 #define FLASH_SR_ERR_MASK  ((1U<<F_OPERR)|(1U<<F_WRPERR)|(1U<<F_PGAERR)|(1U<<F_PGPERR)|(1U<<F_PGSERR))
 
@@ -49,6 +50,8 @@
 
 #define FLASH_MAX_SECTOR       5U
 #define FLASH_BOOTLOADER_END   2U
+
+#define FLASH_TIMEOUT_COUNT 7U
 
 uint8_t  FLASH_Unlock(FLASH_RegDef_t* pFLASHx);
 void FLASH_Lock(FLASH_RegDef_t* pFLASHx);

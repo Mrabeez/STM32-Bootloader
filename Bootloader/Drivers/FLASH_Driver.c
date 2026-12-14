@@ -22,9 +22,15 @@ void FLASH_Lock(FLASH_RegDef_t* pFLASHx)
 
 uint8_t FLASH_WaitForLastOperation(FLASH_RegDef_t *pFLASHx)
 {
-	while(pFLASHx->SR & (1 << F_BSY))
+	uint32_t timeout = FLASH_TIMEOUT_COUNT;
+	while(pFLASHx->SR & (1 << F_BSY) && timeout > 0)
 	{
+		timeout--;
+	}
 
+	if (pFLASHx->SR & (1 << F_BSY))
+	{
+		return FLASH_TIMEOUT;
 	}
 	return FLASH_OK;
 }
@@ -364,7 +370,7 @@ uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length)
 	{
 		return FLASH_RANGE_ERROR;
 	}
-	pFlash = (const __vo uint8_t *)address;
+	pFlash =	(const __vo uint8_t *)address;
 	for (uint32_t j = 0U; j < length; j++)
 	{
 		if (buffer[j] != pFlash[j])
@@ -374,3 +380,4 @@ uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length)
 	}
 	return FLASH_OK;
 }
+

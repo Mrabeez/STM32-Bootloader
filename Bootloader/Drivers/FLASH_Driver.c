@@ -381,3 +381,26 @@ uint8_t FLASH_Verify(uint32_t address, uint8_t *buffer, uint32_t length)
 	return FLASH_OK;
 }
 
+uint8_t FLASH_EraseApplication(FLASH_RegDef_t* pFLASHx)
+{
+	uint8_t status;
+	if (pFLASHx == NULL)
+	{
+		return FLASH_ERROR;
+	}
+	status = FLASH_Unlock(pFLASHx);
+	if(status != FLASH_OK)
+	{
+		return status;
+	}
+	for(uint8_t sector = 3U; sector <= 5U; sector++)
+	{
+		status=FLASH_EraseSector(pFLASHx,sector);
+		if (status != FLASH_OK)
+		{
+			break;
+		}
+	}
+	FLASH_Lock(pFLASHx);
+	return status;
+}
